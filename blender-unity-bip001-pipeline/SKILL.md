@@ -51,7 +51,7 @@ description: >-
 2. **纯色材质与锁定项目灯光**：
    - 仅使用干净的纯色 Principled BSDF 材质（禁止使用 Noise、程序化纹理或 AO 着色节点）。
    - **严禁修改已锁定的 Unity 项目灯光或环境光**；如需调整明暗观感，在 `.mat` 中微调 `_Color`、`_Glossiness` 或轻量 `_EmissionColor` 提亮暗部。
-   - 直接生成 Unity Built-in Standard `.mat`（`serializedVersion: 8`、`m_EnableInstancingVariants: 1`）至 `Mat/`、贴图至 `TEX/`，保持 `fbx/`、`ANI/`、`TEX/`、`Mat/`、`SHADER/` 目录职责清晰分离。
+   - 直接生成 Unity Built-in Standard `.mat`（`serializedVersion: 8`、`m_EnableInstancingVariants: 1`）至 `MAT/`（或 `Mat/`）、贴图至 `TEX/`、模型至 `FBX/`（或 `fbx/`），保持目录职责清晰分离。**将生成的 PNG 贴图放入新建材质球并使材质球与主 PNG 同名**（如 `T_xxx.png` → `T_xxx.mat`），同时在 Unity 对应 `.fbx.meta` 的 `externalObjects` 中将该材质球直接赋予到导出的 FBX 文件上。
    - 固定平行光下的哑光亮雪材质保持 `_Glossiness: 0.05`、`_SpecularHighlights: 0`、`_GlossyReflections: 0` 与柔和冷蓝白底色（`#C8DCF0`）。
 3. **干净地面与层级组织**：
    - 地面平面必须是单面 **4 顶点 / 2 三角面片**并带完整 `[0,0]–[1,1]` 平面 UV（禁止用压扁的 12 面立方体）。

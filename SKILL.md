@@ -20,6 +20,7 @@ description: >-
 - **引擎色彩空间校验**：生成色卡 PNG 前先检查引擎色彩空间（如 Unity `ProjectSettings.asset` 的 `m_ActiveColorSpace`：`0 = Gamma`，`1 = Linear`）。Gamma 空间直接写入原材质 `_Color × 255`，**禁止**额外做 sRGB 转换导致偏灰。
 - **贴图件拆分原则**：依赖独立展开 UV 的纹理贴图部件（如砖路、布纹等）拆分为独立 FBX，保留原有 UV 与材质球，不强行压入色卡。
 - **色卡贴图规范**：采用 `64×64` 或 `128×128` 2 的幂次 PNG；引擎导入强制 `Point` 过滤、`Clamp` 寻址、关闭 `MipMap`，避免跨色块渗色。
+- **贴图-材质同名与 FBX 自动绑定规范**：将生成的 PNG 色卡/纹理图直接配置进新建的 Unity 材质球（`_MainTex`，有自发光则同步配 `_EmissionMap`），**材质球命名必须与对应主 PNG 图片完全一致**（如 `T_Incinerator_Palette.png` → `T_Incinerator_Palette.mat`）；导出 FBX 时 Blender 材质名同步一致，并在 Unity 对应 `.fbx.meta` 的 `externalObjects` 中将该新建材质球直接赋予/映射到导出的 FBX 文件（`materialImportMode: 2`），同时按 `FBX/`、`MAT/`、`TEX/` 各自目录归类存放。
 
 ### 2. 对齐 UV、坐标轴、面数与零穿模
 - **保留既有坐标与轴向**：面向已有引擎场景改造时，严禁擅自将子物体堆叠归零到 `(0,0,0)` 或改变原有根层级、Pivot、轴向与缩放；仅保留目标场景实际需要的对象。
